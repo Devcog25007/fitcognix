@@ -1,0 +1,50 @@
+[
+ {
+  "id": "t-kiran",
+  "name": "Kiran Angadi",
+  "speciality": "Strength & PT",
+  "branchId": "hbl-vid",
+  "rating": 4.9,
+  "years": 9
+ },
+ {
+  "id": "t-pooja",
+  "name": "Pooja Kulkarni",
+  "speciality": "Yoga & mobility",
+  "branchId": "hbl-vid",
+  "rating": 4.8,
+  "years": 7
+ },
+ {
+  "id": "t-imran",
+  "name": "Imran Mulla",
+  "speciality": "Kickboxing & karate",
+  "branchId": "hbl-vid",
+  "rating": 4.7,
+  "years": 11
+ },
+ {
+  "id": "t-deepa",
+  "name": "Deepa Shettar",
+  "speciality": "Zumba & dance",
+  "branchId": "hbl-gok",
+  "rating": 4.8,
+  "years": 6
+ },
+ {
+  "id": "t-santosh",
+  "name": "Santosh Patil",
+  "speciality": "CrossFit & HIIT",
+  "branchId": "hbl-gok",
+  "rating": 4.6,
+  "years": 5
+ },
+ {
+  "id": "t-ananya",
+  "name": "Ananya Rao",
+  "speciality": "Nutrition & transformation",
+  "branchId": "dwd-sap",
+  "rating": 4.9,
+  "years": 8
+ }
+]

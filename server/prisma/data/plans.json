@@ -1,0 +1,77 @@
+[
+ {
+  "id": "m1",
+  "name": "Monthly",
+  "months": 1,
+  "price": 1799,
+  "kind": "membership",
+  "perks": [
+   "Gym floor access",
+   "All group classes",
+   "App + AI coach"
+  ]
+ },
+ {
+  "id": "m3",
+  "name": "Quarterly",
+  "months": 3,
+  "price": 4499,
+  "kind": "membership",
+  "perks": [
+   "Everything in Monthly",
+   "1 body composition scan",
+   "7-day freeze"
+  ]
+ },
+ {
+  "id": "m6",
+  "name": "Half-yearly",
+  "months": 6,
+  "price": 7999,
+  "kind": "membership",
+  "perks": [
+   "Everything in Quarterly",
+   "2 PT intro sessions",
+   "15-day freeze"
+  ]
+ },
+ {
+  "id": "m12",
+  "name": "Annual",
+  "months": 12,
+  "price": 13999,
+  "kind": "membership",
+  "perks": [
+   "Everything in Half-yearly",
+   "Diet consult every quarter",
+   "30-day freeze",
+   "Guest passes ×4"
+  ]
+ },
+ {
+  "id": "pt12",
+  "name": "PT · 12 sessions",
+  "months": 1,
+  "price": 7200,
+  "kind": "pt",
+  "sessions": 12,
+  "perks": [
+   "1:1 with a certified coach",
+   "Custom programme",
+   "Weekly check-in"
+  ]
+ },
+ {
+  "id": "pt24",
+  "name": "PT · 24 sessions",
+  "months": 2,
+  "price": 12999,
+  "kind": "pt",
+  "sessions": 24,
+  "perks": [
+   "Everything in PT 12",
+   "Diet plan reviewed by coach",
+   "Monthly assessment"
+  ]
+ }
+]

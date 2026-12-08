@@ -11,8 +11,39 @@ datasource db {
 enum Role {
   MEMBER
   TRAINER
+  FRONT_DESK
   ADMIN
   OWNER
+}
+
+enum ConsentKind {
+  TERMS
+  PRIVACY
+  HEALTH_DATA
+  PARQ
+  PHOTOS
+  GUARDIAN
+  WHATSAPP
+}
+
+enum NotifyChannel {
+  PUSH
+  WHATSAPP
+  SMS
+  EMAIL
+  CONSOLE
+}
+
+enum NotifyStatus {
+  QUEUED
+  SENT
+  FAILED
+  SKIPPED
+}
+
+enum CouponKind {
+  PERCENT
+  FLAT
 }
 
 enum Goal {
@@ -87,9 +118,11 @@ model Branch {
   address   String
   gstin     String?
   phone     String?
+  active    Boolean  @default(true)
   createdAt DateTime @default(now())
 
   users       User[]
+  templates   ClassTemplate[]
   plans       Plan[]
   memberships Membership[]
   classes     ClassSession[]
@@ -99,45 +132,57 @@ model Branch {
 }
 
 model User {
-  id        String   @id @default(cuid())
-  branchId  String
-  branch    Branch   @relation(fields: [branchId], references: [id])
-  phone     String   @unique
-  email     String?  @unique
-  name      String
-  role      Role     @default(MEMBER)
-  lang      Lang     @default(EN)
-  active    Boolean  @default(true)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id             String    @id @default(cuid())
+  branchId       String
+  branch         Branch    @relation(fields: [branchId], references: [id])
+  /// E.164, e.g. +919845012345. Optional for email-only accounts.
+  phone          String?   @unique
+  email          String?   @unique
+  name           String
+  role           Role      @default(MEMBER)
+  lang           Lang      @default(EN)
+  active         Boolean   @default(true)
+  /// Extra branches an ADMIN / FRONT_DESK user may act on (OWNER sees all)
+  extraBranchIds String[]  @default([])
+  lastLoginAt    DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
 
-  member  MemberProfile?
-  trainer TrainerProfile?
+  member        MemberProfile?
+  trainer       TrainerProfile?
+  consents      ConsentRecord[]
+  devices       DeviceToken[]
+  notifications Notification[]
 
   @@index([branchId, role])
 }
 
 model MemberProfile {
-  id           String    @id @default(cuid())
-  userId       String    @unique
-  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  branchId     String
-  memberCode   String    @unique
-  gender       String
-  dob          DateTime?
-  heightCm     Float
-  goal         Goal      @default(GENERAL)
-  level        String    @default("beginner")
-  diet         Diet      @default(VEG)
-  targetKcal   Int?
-  targetProtein Int?
-  doctorFlag   Boolean   @default(false)
-  parq         Json?
-  guardianConsent Boolean @default(false)
-  trainerId    String?
-  trainer      TrainerProfile? @relation(fields: [trainerId], references: [id])
-  programmeId  String?
-  programme    Programme? @relation(fields: [programmeId], references: [id])
+  id              String          @id @default(cuid())
+  userId          String          @unique
+  user            User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  branchId        String
+  memberCode      String          @unique
+  gender          String
+  dob             DateTime?
+  heightCm        Float
+  goal            Goal            @default(GENERAL)
+  level           String          @default("beginner")
+  diet            Diet            @default(VEG)
+  targetKcal      Int?
+  targetProtein   Int?
+  doctorFlag      Boolean         @default(false)
+  parq            Json?
+  guardianConsent Boolean         @default(false)
+  isMinor         Boolean         @default(false)
+  waterGoal       Int             @default(8)
+  referralCode    String?         @unique
+  referredById    String?
+  onboardedAt     DateTime?
+  trainerId       String?
+  trainer         TrainerProfile? @relation(fields: [trainerId], references: [id])
+  programmeId     String?
+  programme       Programme?      @relation(fields: [programmeId], references: [id])
 
   memberships Membership[]
   bookings    Booking[]
@@ -150,6 +195,10 @@ model MemberProfile {
   sessions    TrainerSession[]
   challenges  ChallengeEntry[]
   payments    Payment[]
+  records     PersonalRecord[]
+  mealPlans   MealPlan[]
+  health      HealthQuestionnaire[]
+  badges      MemberBadge[]
 
   @@index([branchId])
   @@index([trainerId])
@@ -174,17 +223,18 @@ model TrainerProfile {
 }
 
 model Plan {
-  id        String   @id @default(cuid())
-  branchId  String?
-  branch    Branch?  @relation(fields: [branchId], references: [id])
-  code      String
-  name      String
-  kind      PlanKind
-  months    Int
-  sessions  Int?
+  id         String   @id @default(cuid())
+  branchId   String?
+  branch     Branch?  @relation(fields: [branchId], references: [id])
+  code       String
+  name       String
+  kind       PlanKind
+  months     Int
+  sessions   Int?
   pricePaise Int
-  freezeDays Int     @default(0)
-  active    Boolean  @default(true)
+  freezeDays Int      @default(0)
+  perks      String[] @default([])
+  active     Boolean  @default(true)
 
   memberships Membership[]
   payments    Payment[]
@@ -193,20 +243,22 @@ model Plan {
 }
 
 model Membership {
-  id         String           @id @default(cuid())
-  branchId   String
-  branch     Branch           @relation(fields: [branchId], references: [id])
-  memberId   String
-  member     MemberProfile    @relation(fields: [memberId], references: [id])
-  planId     String
-  plan       Plan             @relation(fields: [planId], references: [id])
-  startsOn   DateTime
-  endsOn     DateTime
-  status     MembershipStatus @default(PENDING)
-  ptLeft     Int              @default(0)
-  frozenFrom DateTime?
-  frozenDays Int              @default(0)
-  createdAt  DateTime         @default(now())
+  id           String           @id @default(cuid())
+  branchId     String
+  branch       Branch           @relation(fields: [branchId], references: [id])
+  memberId     String
+  member       MemberProfile    @relation(fields: [memberId], references: [id])
+  planId       String
+  plan         Plan             @relation(fields: [planId], references: [id])
+  startsOn     DateTime
+  endsOn       DateTime
+  status       MembershipStatus @default(PENDING)
+  ptLeft       Int              @default(0)
+  frozenFrom   DateTime?
+  frozenUntil  DateTime?
+  frozenDays   Int              @default(0)
+  extendedDays Int              @default(0)
+  createdAt    DateTime         @default(now())
 
   payments Payment[]
 
@@ -215,45 +267,50 @@ model Membership {
 }
 
 model Payment {
-  id              String        @id @default(cuid())
-  branchId        String
-  branch          Branch        @relation(fields: [branchId], references: [id])
-  memberId        String
-  member          MemberProfile @relation(fields: [memberId], references: [id])
-  membershipId    String?
-  membership      Membership?   @relation(fields: [membershipId], references: [id])
-  planId          String?
-  plan            Plan?         @relation(fields: [planId], references: [id])
-  amountPaise     Int
-  taxablePaise    Int
-  cgstPaise       Int
-  sgstPaise       Int
-  igstPaise       Int           @default(0)
-  currency        String        @default("INR")
-  status          PaymentStatus @default(CREATED)
-  razorpayOrderId String        @unique
-  razorpayPaymentId String?     @unique
-  method          String?
-  invoiceNo       String?       @unique
-  createdAt       DateTime      @default(now())
-  capturedAt      DateTime?
+  id                String        @id @default(cuid())
+  branchId          String
+  branch            Branch        @relation(fields: [branchId], references: [id])
+  memberId          String
+  member            MemberProfile @relation(fields: [memberId], references: [id])
+  membershipId      String?
+  membership        Membership?   @relation(fields: [membershipId], references: [id])
+  planId            String?
+  plan              Plan?         @relation(fields: [planId], references: [id])
+  amountPaise       Int
+  listPricePaise    Int?
+  discountPaise     Int           @default(0)
+  couponId          String?
+  coupon            Coupon?       @relation(fields: [couponId], references: [id])
+  taxablePaise      Int
+  cgstPaise         Int
+  sgstPaise         Int
+  igstPaise         Int           @default(0)
+  currency          String        @default("INR")
+  status            PaymentStatus @default(CREATED)
+  razorpayOrderId   String        @unique
+  razorpayPaymentId String?       @unique
+  method            String?
+  invoiceNo         String?       @unique
+  createdAt         DateTime      @default(now())
+  capturedAt        DateTime?
 
   @@index([branchId, createdAt])
 }
 
 model ClassSession {
-  id        String         @id @default(cuid())
-  branchId  String
-  branch    Branch         @relation(fields: [branchId], references: [id])
-  trainerId String
-  trainer   TrainerProfile @relation(fields: [trainerId], references: [id])
-  type      String
-  title     String
-  room      String
-  startsAt  DateTime
-  minutes   Int
-  capacity  Int
-  cancelled Boolean        @default(false)
+  id         String         @id @default(cuid())
+  branchId   String
+  branch     Branch         @relation(fields: [branchId], references: [id])
+  trainerId  String
+  trainer    TrainerProfile @relation(fields: [trainerId], references: [id])
+  type       String
+  title      String
+  room       String
+  startsAt   DateTime
+  minutes    Int
+  capacity   Int
+  cancelled  Boolean        @default(false)
+  templateId String?
 
   bookings Booking[]
 
@@ -261,14 +318,14 @@ model ClassSession {
 }
 
 model Booking {
-  id         String        @id @default(cuid())
-  sessionId  String
-  session    ClassSession  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
-  memberId   String
-  member     MemberProfile @relation(fields: [memberId], references: [id])
-  status     BookingStatus @default(BOOKED)
+  id          String        @id @default(cuid())
+  sessionId   String
+  session     ClassSession  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  memberId    String
+  member      MemberProfile @relation(fields: [memberId], references: [id])
+  status      BookingStatus @default(BOOKED)
   waitlistPos Int?
-  createdAt  DateTime      @default(now())
+  createdAt   DateTime      @default(now())
 
   @@unique([sessionId, memberId])
   @@index([sessionId, status])
@@ -288,24 +345,27 @@ model Attendance {
 }
 
 model Exercise {
-  id        String  @id
+  id        String   @id
   name      String
   muscle    String
   equipment String
   level     Int
   cues      String[]
   mistake   String?
+  nameHi    String?
+  nameKn    String?
   videoUrl  String?
 }
 
 model Programme {
-  id       String  @id
-  name     String
-  level    String
-  goals    Goal[]
-  weeks    Int
-  perWeek  Int
-  days     Json
+  id      String  @id
+  name    String
+  level   String
+  goals   Goal[]
+  weeks   Int
+  perWeek Int
+  blurb   String?
+  days    Json
 
   members MemberProfile[]
 }
@@ -320,33 +380,41 @@ model WorkoutLog {
   dayName     String?
   minutes     Int
   entries     Json
+  /// Client-generated id for idempotent offline sync
+  clientRef   String?
+  createdAt   DateTime      @default(now())
 
+  @@unique([memberId, clientRef])
   @@index([memberId, date])
 }
 
 model Food {
-  id      String  @id
-  name    String
-  nameHi  String?
-  nameKn  String?
-  serving String
-  kcal    Float
-  protein Float
-  carbs   Float
-  fat     Float
-  diet    Diet
+  id       String  @id
+  name     String
+  nameHi   String?
+  nameKn   String?
+  serving  String
+  kcal     Float
+  protein  Float
+  carbs    Float
+  fat      Float
+  diet     Diet
   category String
 }
 
 model MealLog {
-  id       String        @id @default(cuid())
-  memberId String
-  member   MemberProfile @relation(fields: [memberId], references: [id], onDelete: Cascade)
-  date     DateTime      @db.Date
-  slot     MealSlot
-  foodId   String
-  qty      Float
+  id        String        @id @default(cuid())
+  memberId  String
+  member    MemberProfile @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  date      DateTime      @db.Date
+  slot      MealSlot
+  foodId    String
+  qty       Float
+  /// Client-generated id for idempotent offline sync
+  clientRef String?
+  createdAt DateTime      @default(now())
 
+  @@unique([memberId, clientRef])
   @@index([memberId, date])
 }
 
@@ -359,18 +427,19 @@ model WaterLog {
 }
 
 model BodyMetric {
-  id       String        @id @default(cuid())
-  memberId String
-  member   MemberProfile @relation(fields: [memberId], references: [id], onDelete: Cascade)
-  date     DateTime      @db.Date
-  weightKg Float
-  waistCm  Float?
-  neckCm   Float?
-  hipCm    Float?
-  chestCm  Float?
-  armCm    Float?
-  thighCm  Float?
+  id         String        @id @default(cuid())
+  memberId   String
+  member     MemberProfile @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  date       DateTime      @db.Date
+  weightKg   Float
+  waistCm    Float?
+  neckCm     Float?
+  hipCm      Float?
+  chestCm    Float?
+  armCm      Float?
+  thighCm    Float?
   bodyFatPct Float?
+  bmi        Float?
 
   @@unique([memberId, date])
 }
@@ -382,7 +451,12 @@ model ProgressPhoto {
   takenOn    DateTime      @db.Date
   label      String
   storageKey String
+  mime       String        @default("image/jpeg")
+  bytes      Int           @default(0)
   private    Boolean       @default(true)
+  createdAt  DateTime      @default(now())
+
+  @@index([memberId, takenOn])
 }
 
 model AiPlan {
@@ -400,6 +474,7 @@ model AiPlan {
   reviewNote String?
   createdAt  DateTime        @default(now())
   reviewedAt DateTime?
+  flags      String[]        @default([])
 
   @@index([review])
 }
@@ -432,12 +507,16 @@ model TrainerSession {
 }
 
 model Challenge {
-  id       String   @id @default(cuid())
-  title    String
-  days     Int
-  metric   String
-  startsOn DateTime
-  entries  ChallengeEntry[]
+  id          String           @id @default(cuid())
+  code        String?          @unique
+  branchId    String?
+  title       String
+  description String?
+  days        Int
+  metric      String
+  startsOn    DateTime
+  active      Boolean          @default(true)
+  entries     ChallengeEntry[]
 }
 
 model ChallengeEntry {
@@ -447,18 +526,196 @@ model ChallengeEntry {
   member      MemberProfile @relation(fields: [memberId], references: [id], onDelete: Cascade)
   doneDays    Int           @default(0)
   joinedOn    DateTime      @default(now())
+  lastCheck   DateTime?     @db.Date
 
   @@id([challengeId, memberId])
 }
 
 model Expense {
-  id         String   @id @default(cuid())
-  branchId   String
-  branch     Branch   @relation(fields: [branchId], references: [id])
-  month      DateTime @db.Date
-  category   String
+  id          String   @id @default(cuid())
+  branchId    String
+  branch      Branch   @relation(fields: [branchId], references: [id])
+  month       DateTime @db.Date
+  category    String
   amountPaise Int
-  note       String?
+  note        String?
 
   @@index([branchId, month])
+}
+
+model ConsentRecord {
+  id            String      @id @default(cuid())
+  userId        String
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind          ConsentKind
+  version       String      @default("2026-12")
+  granted       Boolean
+  guardianName  String?
+  guardianPhone String?
+  relation      String?
+  ip            String?
+  userAgent     String?
+  createdAt     DateTime    @default(now())
+
+  @@index([userId, kind])
+}
+
+model HealthQuestionnaire {
+  id         String        @id @default(cuid())
+  memberId   String
+  member     MemberProfile @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  answers    Json
+  doctorFlag Boolean
+  notes      String?
+  createdAt  DateTime      @default(now())
+
+  @@index([memberId, createdAt])
+}
+
+model PersonalRecord {
+  memberId   String
+  member     MemberProfile @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  exerciseId String
+  kg         Float
+  reps       Int
+  e1rm       Float
+  date       DateTime
+
+  @@id([memberId, exerciseId])
+}
+
+model MealPlan {
+  id          String        @id @default(cuid())
+  memberId    String
+  member      MemberProfile @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  title       String
+  /// [{ day, meals: [{ slot, foodId, qty }] }] or free text for AI plans
+  days        Json
+  targetKcal  Int?
+  source      String        @default("trainer")
+  aiPlanId    String?
+  createdById String?
+  active      Boolean       @default(true)
+  createdAt   DateTime      @default(now())
+
+  @@index([memberId, active])
+}
+
+model ClassTemplate {
+  id        String  @id @default(cuid())
+  branchId  String
+  branch    Branch  @relation(fields: [branchId], references: [id])
+  trainerId String
+  type      String
+  title     String
+  room      String
+  /// 0 = Monday … 6 = Sunday
+  weekday   Int
+  /// HH:mm, Asia/Kolkata
+  time      String
+  minutes   Int
+  capacity  Int
+  active    Boolean @default(true)
+
+  @@index([branchId, weekday])
+}
+
+model Coupon {
+  id        String     @id @default(cuid())
+  code      String     @unique
+  kind      CouponKind
+  value     Int
+  maxUses   Int?
+  used      Int        @default(0)
+  validFrom DateTime?
+  validTill DateTime?
+  planCodes String[]   @default([])
+  branchId  String?
+  active    Boolean    @default(true)
+  createdAt DateTime   @default(now())
+
+  payments Payment[]
+}
+
+model Referral {
+  id         String    @id @default(cuid())
+  referrerId String
+  refereeId  String    @unique
+  status     String    @default("PENDING")
+  rewardDays Int       @default(15)
+  createdAt  DateTime  @default(now())
+  rewardedAt DateTime?
+
+  @@index([referrerId])
+}
+
+model Badge {
+  id          String        @id @default(cuid())
+  code        String        @unique
+  name        String
+  description String
+  icon        String        @default("award")
+  members     MemberBadge[]
+}
+
+model MemberBadge {
+  memberId  String
+  member    MemberProfile @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  badgeId   String
+  badge     Badge         @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+  awardedAt DateTime      @default(now())
+
+  @@id([memberId, badgeId])
+}
+
+model DeviceToken {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String   @unique
+  platform  String
+  createdAt DateTime @default(now())
+}
+
+model Notification {
+  id        String        @id @default(cuid())
+  userId    String
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  channel   NotifyChannel
+  template  String
+  title     String
+  body      String
+  data      Json?
+  status    NotifyStatus  @default(QUEUED)
+  provider  String?
+  error     String?
+  dedupeKey String?       @unique
+  readAt    DateTime?
+  sentAt    DateTime?
+  createdAt DateTime      @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  role      String?
+  branchId  String?
+  action    String
+  entity    String?
+  entityId  String?
+  meta      Json?
+  ip        String?
+  createdAt DateTime @default(now())
+
+  @@index([action, createdAt])
+  @@index([entity, entityId])
+}
+
+model AppSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+  updatedBy String?
 }

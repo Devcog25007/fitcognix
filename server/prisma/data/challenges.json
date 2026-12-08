@@ -1,0 +1,20 @@
+[
+ {
+  "id": "ch7",
+  "days": 7,
+  "title": "7-day hydration",
+  "metric": "10 glasses a day"
+ },
+ {
+  "id": "ch30",
+  "days": 30,
+  "title": "30-day 10k steps",
+  "metric": "10,000 steps daily"
+ },
+ {
+  "id": "ch90",
+  "days": 90,
+  "title": "90-day transformation",
+  "metric": "Train 4× a week, log meals"
+ }
+]

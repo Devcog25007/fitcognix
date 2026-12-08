@@ -6,3 +6,6 @@ dist/
 server/dist/
 web/dist/
 *.tsbuildinfo
+uploads/
+server/uploads/
+server/openapi.tmp.json

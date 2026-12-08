@@ -1,14 +1,15 @@
 import { Injectable, Logger, ServiceUnavailableException } from '@nestjs/common'
 import { PrismaService } from '../common/prisma.service'
 import { RedisService } from '../common/redis.service'
-import { loadProviders, type ServerProvider, type Task } from './providers'
-import { detectRedFlags, SAFETY_SYSTEM } from './safety'
+import { SettingsService } from '../common/settings.service'
+import { allProviders, DEFAULT_ORDER, isConfigured, loadProviders, type ServerProvider, type Task } from './providers'
+import { detectLang, detectRedFlags, guardOutput, SAFETY_SYSTEM, safetyNote, type Lang, type RedFlag } from './safety'
 
 export type Part = { type: 'text'; text: string } | { type: 'image_url'; image_url: { url: string } }
 export interface Msg { role: 'system' | 'user' | 'assistant'; content: string | Part[] }
 type Status = 'ok' | 'rate_limited' | 'no_credits' | 'auth' | 'error' | 'unreachable'
 
-class ProviderFailure extends Error {
+export class ProviderFailure extends Error {
   constructor(public status: Status, message: string, public cooldownMs: number) {
     super(message)
   }
@@ -16,7 +17,7 @@ class ProviderFailure extends Error {
 
 const MIN = 60_000
 
-function classify(code: number, body: string, retryAfter: string | null): ProviderFailure {
+export function classify(code: number, body: string, retryAfter: string | null): ProviderFailure {
   const b = body.toLowerCase()
   const quota = /quota|credit|insufficient|billing|balance|exceeded your|payment required/.test(b)
   const short = body.replace(/\s+/g, ' ').slice(0, 160)
@@ -30,19 +31,45 @@ function classify(code: number, body: string, retryAfter: string | null): Provid
   return new ProviderFailure('error', `${code} ${short}`, 2 * MIN)
 }
 
+export interface CompleteOpts { maxTokens?: number; temperature?: number; userId?: string; branchId?: string; lang?: Lang; only?: string }
+export interface CompleteResult { text: string; provider: string; providerName: string; model: string; flags: RedFlag[]; safetyNote: string | null; redacted: boolean; attempts: { provider: string; status: Status; ms: number; error?: string }[] }
+
 @Injectable()
 export class AiService {
   private readonly log = new Logger('AI')
-  constructor(private readonly redis: RedisService, private readonly prisma: PrismaService) {}
+  constructor(private readonly redis: RedisService, private readonly prisma: PrismaService, private readonly settings: SettingsService) {}
 
-  providers() {
-    return loadProviders()
+  async providers() {
+    const order = await this.settings.get<string[] | null>('ai.order', null)
+    const disabled = await this.settings.get<string[]>('ai.disabled', [])
+    return loadProviders(order, disabled)
   }
 
+  /** Every known provider with configured/enabled state, position and live cool-down. */
   async status() {
+    const order = (await this.settings.get<string[] | null>('ai.order', null)) ?? (process.env.AI_PROVIDER_ORDER ?? DEFAULT_ORDER).split(',').map((s) => s.trim())
+    const disabled = await this.settings.get<string[]>('ai.disabled', [])
+    const all = allProviders()
+    const ranked = [...order.map((id) => all.find((p) => p.id === id)).filter(Boolean), ...all.filter((p) => !order.includes(p.id))] as ServerProvider[]
     return Promise.all(
-      this.providers().map(async (p) => ({ id: p.id, name: p.name, model: p.model, cooldown: await this.redis.get(`ai:cool:${p.id}`) })),
+      ranked.map(async (p) => ({
+        id: p.id, name: p.name, model: p.model, visionModel: p.visionModel ?? null, free: p.free,
+        configured: isConfigured(p), enabled: order.includes(p.id) && !disabled.includes(p.id), position: order.indexOf(p.id),
+        cooldown: await this.redis.get(`ai:cool:${p.id}`),
+      })),
     )
+  }
+
+  async setOrder(order: string[], disabled: string[], by: string) {
+    const known = new Set(allProviders().map((p) => p.id))
+    const clean = order.filter((id) => known.has(id))
+    await this.settings.set('ai.order', clean, by)
+    await this.settings.set('ai.disabled', disabled.filter((id) => known.has(id)), by)
+    return this.status()
+  }
+
+  async clearCooldown(id?: string) {
+    for (const p of allProviders()) if (!id || p.id === id) await this.redis.del(`ai:cool:${p.id}`)
   }
 
   private async call(p: ServerProvider, task: Task, messages: Msg[], maxTokens: number, temperature: number): Promise<string> {
@@ -57,8 +84,16 @@ export class AiService {
       if (p.kind === 'anthropic') {
         url = `${p.baseUrl}/messages`
         headers = { 'Content-Type': 'application/json', 'x-api-key': p.apiKey!, 'anthropic-version': '2023-06-01' }
-        const system = messages.filter((m) => m.role === 'system').map((m) => m.content).join('\n\n')
-        body = { model, system, max_tokens: maxTokens, temperature, messages: messages.filter((m) => m.role !== 'system') }
+        const system = messages.filter((m) => m.role === 'system').map((m) => (typeof m.content === 'string' ? m.content : '')).join('\n\n')
+        const conv = messages.filter((m) => m.role !== 'system').map((m) => ({
+          role: m.role,
+          content: typeof m.content === 'string' ? m.content : m.content.map((c) => {
+            if (c.type === 'text') return c
+            const [, mime, data] = c.image_url.url.match(/^data:(.+?);base64,(.*)$/) ?? []
+            return mime ? { type: 'image', source: { type: 'base64', media_type: mime, data } } : { type: 'image', source: { type: 'url', url: c.image_url.url } }
+          }),
+        }))
+        body = { model, system, max_tokens: maxTokens, temperature, messages: conv }
       }
       let res: Response
       try {
@@ -68,30 +103,42 @@ export class AiService {
       }
       const raw = await res.text()
       if (!res.ok) throw classify(res.status, raw, res.headers.get('retry-after'))
-      const data = JSON.parse(raw)
-      const text = p.kind === 'anthropic' ? data.content?.map((c: { text?: string }) => c.text ?? '').join('') : data.choices?.[0]?.message?.content
-      if (!text) throw new ProviderFailure('error', 'empty response', MIN)
+      let data: { content?: { text?: string }[]; choices?: { message?: { content?: string } }[] }
+      try {
+        data = JSON.parse(raw)
+      } catch {
+        throw new ProviderFailure('error', 'non-JSON response', MIN)
+      }
+      const text = p.kind === 'anthropic' ? data.content?.map((c) => c.text ?? '').join('') : data.choices?.[0]?.message?.content
+      if (!text || !String(text).trim()) throw new ProviderFailure('error', 'empty response', MIN)
       return String(text).replace(/<think>[\s\S]*?<\/think>/g, '').trim()
     } finally {
       clearTimeout(timer)
     }
   }
 
-  async complete(task: Task, messages: Msg[], opts: { maxTokens?: number; temperature?: number; userId?: string; branchId?: string } = {}) {
+  /** Failover across providers in order; failed providers cool down (shared through Redis). */
+  async complete(task: Task, messages: Msg[], opts: CompleteOpts = {}): Promise<CompleteResult> {
     const lastUser = [...messages].reverse().find((m) => m.role === 'user')
-    const flags = detectRedFlags(typeof lastUser?.content === 'string' ? lastUser.content : '')
+    const userText = typeof lastUser?.content === 'string' ? lastUser.content : lastUser?.content.filter((c): c is { type: 'text'; text: string } => c.type === 'text').map((c) => c.text).join(' ') ?? ''
+    const flags = detectRedFlags(userText)
     const withSafety: Msg[] = [{ role: 'system', content: SAFETY_SYSTEM }, ...messages]
-    const list = this.providers().filter((p) => task !== 'vision' || !!p.visionModel)
-    const attempts: { provider: string; status: Status; ms: number; error?: string }[] = []
+    let list = (await this.providers()).filter((p) => task !== 'vision' || !!p.visionModel)
+    if (opts.only) list = allProviders().filter((p) => p.id === opts.only && isConfigured(p))
+    const attempts: CompleteResult['attempts'] = []
 
     for (const p of list) {
-      if (await this.redis.get(`ai:cool:${p.id}`)) continue
+      if (!opts.only && (await this.redis.get(`ai:cool:${p.id}`))) continue
       const t0 = Date.now()
       try {
-        const text = await this.call(p, task, withSafety, opts.maxTokens ?? 1200, opts.temperature ?? 0.6)
+        const raw = await this.call(p, task, withSafety, opts.maxTokens ?? 1200, opts.temperature ?? 0.6)
+        const { text, redacted } = guardOutput(raw)
         attempts.push({ provider: p.id, status: 'ok', ms: Date.now() - t0 })
-        await this.audit(task, p, true, 'ok', Date.now() - t0, flags, opts)
-        return { text, provider: p.id, providerName: p.name, model: task === 'vision' ? p.visionModel ?? p.model : p.model, flags, attempts }
+        await this.audit(task, p, true, 'ok', Date.now() - t0, redacted ? [...flags, 'redacted'] : flags, opts)
+        return {
+          text, provider: p.id, providerName: p.name, model: task === 'vision' ? p.visionModel ?? p.model : p.model,
+          flags, safetyNote: safetyNote(flags, opts.lang ?? detectLang(userText)), redacted, attempts,
+        }
       } catch (e) {
         const f = e instanceof ProviderFailure ? e : new ProviderFailure('error', (e as Error).message, MIN)
         attempts.push({ provider: p.id, status: f.status, ms: Date.now() - t0, error: f.message })
@@ -100,10 +147,10 @@ export class AiService {
         this.log.warn(`${p.id} failed (${f.status}); trying next`)
       }
     }
-    throw new ServiceUnavailableException({ message: 'All AI providers are unavailable', attempts })
+    throw new ServiceUnavailableException({ message: 'All AI providers are unavailable', attempts, flags, safetyNote: safetyNote(flags, opts.lang ?? detectLang(userText)) })
   }
 
-  private async audit(task: Task, p: ServerProvider, ok: boolean, status: string, ms: number, flags: string[], opts: { userId?: string; branchId?: string }) {
+  private async audit(task: Task, p: ServerProvider, ok: boolean, status: string, ms: number, flags: string[], opts: CompleteOpts) {
     try {
       await this.prisma.aiCallLog.create({ data: { task, provider: p.id, model: p.model, ok, status, latencyMs: ms, flags, userId: opts.userId, branchId: opts.branchId } })
     } catch {

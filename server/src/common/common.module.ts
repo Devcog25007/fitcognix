@@ -2,6 +2,10 @@ import { Global, Module } from '@nestjs/common'
 import { JwtModule } from '@nestjs/jwt'
 import { PrismaService } from './prisma.service'
 import { RedisService } from './redis.service'
+import { AuditService } from './audit.service'
+import { SettingsService } from './settings.service'
+import { StorageService } from './storage.service'
+import { FilesController } from './files.controller'
 
 @Global()
 @Module({
@@ -12,7 +16,8 @@ import { RedisService } from './redis.service'
       signOptions: { expiresIn: process.env.JWT_TTL ?? '30d' },
     }),
   ],
-  providers: [PrismaService, RedisService],
-  exports: [PrismaService, RedisService],
+  controllers: [FilesController],
+  providers: [PrismaService, RedisService, AuditService, SettingsService, StorageService],
+  exports: [PrismaService, RedisService, AuditService, SettingsService, StorageService],
 })
 export class CommonModule {}

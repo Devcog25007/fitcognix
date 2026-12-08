@@ -1,0 +1,561 @@
+[
+ {
+  "id": "bench-press",
+  "name": "Barbell bench press",
+  "muscle": "Chest",
+  "equipment": "Barbell",
+  "level": 2,
+  "cues": [
+   "Shoulder blades pinched and down",
+   "Bar to lower chest, elbows ~45°",
+   "Drive feet into the floor"
+  ],
+  "mistake": "Bouncing the bar off the chest"
+ },
+ {
+  "id": "incline-db-press",
+  "name": "Incline dumbbell press",
+  "muscle": "Chest",
+  "equipment": "Dumbbell",
+  "level": 2,
+  "cues": [
+   "Bench at 30°",
+   "Lower to upper chest with control",
+   "Press up and slightly in"
+  ],
+  "mistake": "Flaring elbows to 90°"
+ },
+ {
+  "id": "push-up",
+  "name": "Push-up",
+  "muscle": "Chest",
+  "equipment": "Bodyweight",
+  "level": 1,
+  "cues": [
+   "Hands under shoulders",
+   "Body in one straight line",
+   "Chest touches a fist-height target"
+  ],
+  "mistake": "Hips sagging"
+ },
+ {
+  "id": "cable-fly",
+  "name": "Cable fly",
+  "muscle": "Chest",
+  "equipment": "Cable",
+  "level": 2,
+  "cues": [
+   "Soft bend in elbows",
+   "Hug a big tree",
+   "Squeeze 1 second at the middle"
+  ],
+  "mistake": "Turning it into a press"
+ },
+ {
+  "id": "chest-dip",
+  "name": "Parallel bar dip",
+  "muscle": "Chest",
+  "equipment": "Bodyweight",
+  "level": 3,
+  "cues": [
+   "Lean torso slightly forward",
+   "Lower till shoulders are level with elbows",
+   "Lock out without shrugging"
+  ],
+  "mistake": "Going too deep with shoulder pain"
+ },
+ {
+  "id": "deadlift",
+  "name": "Conventional deadlift",
+  "muscle": "Back",
+  "equipment": "Barbell",
+  "level": 3,
+  "cues": [
+   "Bar over mid-foot",
+   "Lats tight, chest up",
+   "Push the floor away, hips and shoulders rise together"
+  ],
+  "mistake": "Rounding the lower back"
+ },
+ {
+  "id": "pull-up",
+  "name": "Pull-up",
+  "muscle": "Back",
+  "equipment": "Bodyweight",
+  "level": 3,
+  "cues": [
+   "Start from a dead hang",
+   "Pull elbows to ribs",
+   "Chin over bar, no kipping"
+  ],
+  "mistake": "Half reps"
+ },
+ {
+  "id": "lat-pulldown",
+  "name": "Lat pulldown",
+  "muscle": "Back",
+  "equipment": "Machine",
+  "level": 1,
+  "cues": [
+   "Thighs locked under pad",
+   "Pull bar to upper chest",
+   "Control the return"
+  ],
+  "mistake": "Leaning far back and yanking"
+ },
+ {
+  "id": "barbell-row",
+  "name": "Bent-over barbell row",
+  "muscle": "Back",
+  "equipment": "Barbell",
+  "level": 2,
+  "cues": [
+   "Hinge to ~45°",
+   "Pull to belly button",
+   "Keep the spine neutral"
+  ],
+  "mistake": "Standing up as you row"
+ },
+ {
+  "id": "seated-row",
+  "name": "Seated cable row",
+  "muscle": "Back",
+  "equipment": "Cable",
+  "level": 1,
+  "cues": [
+   "Sit tall",
+   "Pull handle to lower ribs",
+   "Squeeze shoulder blades"
+  ],
+  "mistake": "Rocking the torso"
+ },
+ {
+  "id": "db-row",
+  "name": "Single-arm dumbbell row",
+  "muscle": "Back",
+  "equipment": "Dumbbell",
+  "level": 1,
+  "cues": [
+   "Hand and knee on bench",
+   "Row towards the hip",
+   "Pause at the top"
+  ],
+  "mistake": "Twisting the torso open"
+ },
+ {
+  "id": "back-squat",
+  "name": "Barbell back squat",
+  "muscle": "Legs",
+  "equipment": "Barbell",
+  "level": 2,
+  "cues": [
+   "Brace before you descend",
+   "Knees track over toes",
+   "Hips just below knees"
+  ],
+  "mistake": "Heels lifting off the floor"
+ },
+ {
+  "id": "goblet-squat",
+  "name": "Goblet squat",
+  "muscle": "Legs",
+  "equipment": "Dumbbell",
+  "level": 1,
+  "cues": [
+   "Hold weight at chest",
+   "Sit between the heels",
+   "Elbows inside knees at the bottom"
+  ],
+  "mistake": "Chest collapsing forward"
+ },
+ {
+  "id": "bw-squat",
+  "name": "Bodyweight squat",
+  "muscle": "Legs",
+  "equipment": "Bodyweight",
+  "level": 1,
+  "cues": [
+   "Feet shoulder-width",
+   "Arms forward for balance",
+   "Stand tall, squeeze glutes"
+  ],
+  "mistake": "Knees caving in"
+ },
+ {
+  "id": "rdl",
+  "name": "Romanian deadlift",
+  "muscle": "Legs",
+  "equipment": "Barbell",
+  "level": 2,
+  "cues": [
+   "Soft knees",
+   "Push hips back, bar close to legs",
+   "Stop when hamstrings are stretched"
+  ],
+  "mistake": "Squatting it down"
+ },
+ {
+  "id": "walking-lunge",
+  "name": "Walking lunge",
+  "muscle": "Legs",
+  "equipment": "Dumbbell",
+  "level": 1,
+  "cues": [
+   "Long stride",
+   "Back knee kisses the floor",
+   "Front knee stays stacked"
+  ],
+  "mistake": "Short choppy steps"
+ },
+ {
+  "id": "leg-press",
+  "name": "Leg press",
+  "muscle": "Legs",
+  "equipment": "Machine",
+  "level": 1,
+  "cues": [
+   "Feet mid-platform",
+   "Lower till 90° at knees",
+   "Do not lock knees hard"
+  ],
+  "mistake": "Lower back lifting off the pad"
+ },
+ {
+  "id": "hip-thrust",
+  "name": "Barbell hip thrust",
+  "muscle": "Legs",
+  "equipment": "Barbell",
+  "level": 2,
+  "cues": [
+   "Upper back on bench edge",
+   "Chin tucked",
+   "Full hip lockout, squeeze 1 s"
+  ],
+  "mistake": "Arching the lower back at the top"
+ },
+ {
+  "id": "calf-raise",
+  "name": "Standing calf raise",
+  "muscle": "Legs",
+  "equipment": "Machine",
+  "level": 1,
+  "cues": [
+   "Full stretch at the bottom",
+   "Rise onto big toe",
+   "Pause at the top"
+  ],
+  "mistake": "Bouncing fast reps"
+ },
+ {
+  "id": "bulgarian-split-squat",
+  "name": "Bulgarian split squat",
+  "muscle": "Legs",
+  "equipment": "Dumbbell",
+  "level": 2,
+  "cues": [
+   "Rear foot on bench",
+   "Torso slightly forward",
+   "Drive through front heel"
+  ],
+  "mistake": "Front foot too close to bench"
+ },
+ {
+  "id": "ohp",
+  "name": "Standing overhead press",
+  "muscle": "Shoulders",
+  "equipment": "Barbell",
+  "level": 2,
+  "cues": [
+   "Squeeze glutes",
+   "Bar path straight up past the face",
+   "Head through at lockout"
+  ],
+  "mistake": "Leaning back excessively"
+ },
+ {
+  "id": "db-shoulder-press",
+  "name": "Seated dumbbell press",
+  "muscle": "Shoulders",
+  "equipment": "Dumbbell",
+  "level": 1,
+  "cues": [
+   "Back against pad",
+   "Dumbbells at ear level",
+   "Press without clanking"
+  ],
+  "mistake": "Short range at the bottom"
+ },
+ {
+  "id": "lateral-raise",
+  "name": "Lateral raise",
+  "muscle": "Shoulders",
+  "equipment": "Dumbbell",
+  "level": 1,
+  "cues": [
+   "Lead with elbows",
+   "Raise to shoulder height",
+   "Slow 3-second lower"
+  ],
+  "mistake": "Swinging with the body"
+ },
+ {
+  "id": "face-pull",
+  "name": "Face pull",
+  "muscle": "Shoulders",
+  "equipment": "Cable",
+  "level": 1,
+  "cues": [
+   "Rope at eye level",
+   "Pull to forehead, elbows high",
+   "Rotate thumbs back"
+  ],
+  "mistake": "Using too much weight"
+ },
+ {
+  "id": "rear-delt-fly",
+  "name": "Rear delt fly",
+  "muscle": "Shoulders",
+  "equipment": "Dumbbell",
+  "level": 1,
+  "cues": [
+   "Hinge forward",
+   "Arms wide, pinkies up",
+   "No shrugging"
+  ],
+  "mistake": "Rowing instead of flying"
+ },
+ {
+  "id": "barbell-curl",
+  "name": "Barbell curl",
+  "muscle": "Arms",
+  "equipment": "Barbell",
+  "level": 1,
+  "cues": [
+   "Elbows pinned to sides",
+   "Full extension at the bottom",
+   "Squeeze at the top"
+  ],
+  "mistake": "Swinging the hips"
+ },
+ {
+  "id": "hammer-curl",
+  "name": "Hammer curl",
+  "muscle": "Arms",
+  "equipment": "Dumbbell",
+  "level": 1,
+  "cues": [
+   "Neutral grip",
+   "Alternate arms",
+   "Control the lowering"
+  ],
+  "mistake": "Elbows drifting forward"
+ },
+ {
+  "id": "triceps-pushdown",
+  "name": "Triceps rope pushdown",
+  "muscle": "Arms",
+  "equipment": "Cable",
+  "level": 1,
+  "cues": [
+   "Elbows locked at sides",
+   "Split the rope at the bottom",
+   "Slow return"
+  ],
+  "mistake": "Leaning over the rope"
+ },
+ {
+  "id": "skull-crusher",
+  "name": "EZ-bar skull crusher",
+  "muscle": "Arms",
+  "equipment": "Barbell",
+  "level": 2,
+  "cues": [
+   "Upper arms slightly back",
+   "Lower to forehead",
+   "Extend without flaring"
+  ],
+  "mistake": "Elbows flaring wide"
+ },
+ {
+  "id": "diamond-push-up",
+  "name": "Diamond push-up",
+  "muscle": "Arms",
+  "equipment": "Bodyweight",
+  "level": 2,
+  "cues": [
+   "Hands form a diamond",
+   "Elbows brush the ribs",
+   "Full lockout"
+  ],
+  "mistake": "Hips piking up"
+ },
+ {
+  "id": "plank",
+  "name": "Front plank",
+  "muscle": "Core",
+  "equipment": "Bodyweight",
+  "level": 1,
+  "cues": [
+   "Elbows under shoulders",
+   "Squeeze glutes and quads",
+   "Breathe behind the brace"
+  ],
+  "mistake": "Hips too high"
+ },
+ {
+  "id": "dead-bug",
+  "name": "Dead bug",
+  "muscle": "Core",
+  "equipment": "Bodyweight",
+  "level": 1,
+  "cues": [
+   "Lower back glued down",
+   "Opposite arm and leg extend",
+   "Exhale as you reach"
+  ],
+  "mistake": "Back arching off the floor"
+ },
+ {
+  "id": "hanging-knee-raise",
+  "name": "Hanging knee raise",
+  "muscle": "Core",
+  "equipment": "Bodyweight",
+  "level": 2,
+  "cues": [
+   "Dead hang, shoulders active",
+   "Curl pelvis up",
+   "No swinging"
+  ],
+  "mistake": "Using momentum"
+ },
+ {
+  "id": "russian-twist",
+  "name": "Russian twist",
+  "muscle": "Core",
+  "equipment": "Dumbbell",
+  "level": 1,
+  "cues": [
+   "Lean back 45°",
+   "Rotate from ribs, not arms",
+   "Feet down if back hurts"
+  ],
+  "mistake": "Only moving the arms"
+ },
+ {
+  "id": "side-plank",
+  "name": "Side plank",
+  "muscle": "Core",
+  "equipment": "Bodyweight",
+  "level": 1,
+  "cues": [
+   "Elbow under shoulder",
+   "Hips stacked and lifted",
+   "Straight line head to heel"
+  ],
+  "mistake": "Hips dropping"
+ },
+ {
+  "id": "kb-swing",
+  "name": "Kettlebell swing",
+  "muscle": "Full body",
+  "equipment": "Kettlebell",
+  "level": 2,
+  "cues": [
+   "Hike the bell back",
+   "Snap hips forward",
+   "Bell floats to chest height"
+  ],
+  "mistake": "Squatting the swing"
+ },
+ {
+  "id": "burpee",
+  "name": "Burpee",
+  "muscle": "Full body",
+  "equipment": "Bodyweight",
+  "level": 2,
+  "cues": [
+   "Hands down, jump back",
+   "Chest to floor",
+   "Jump and clap overhead"
+  ],
+  "mistake": "Sloppy plank position"
+ },
+ {
+  "id": "thruster",
+  "name": "Dumbbell thruster",
+  "muscle": "Full body",
+  "equipment": "Dumbbell",
+  "level": 2,
+  "cues": [
+   "Front squat",
+   "Drive up and press in one move",
+   "Lock out overhead"
+  ],
+  "mistake": "Pressing before hips extend"
+ },
+ {
+  "id": "farmer-carry",
+  "name": "Farmer carry",
+  "muscle": "Full body",
+  "equipment": "Dumbbell",
+  "level": 1,
+  "cues": [
+   "Tall posture",
+   "Shoulders packed",
+   "Short quick steps"
+  ],
+  "mistake": "Leaning to one side"
+ },
+ {
+  "id": "surya-namaskar",
+  "name": "Surya namaskar",
+  "muscle": "Full body",
+  "equipment": "Bodyweight",
+  "level": 1,
+  "cues": [
+   "Move with the breath",
+   "Twelve positions, both sides",
+   "Soft knees if hamstrings are tight"
+  ],
+  "mistake": "Holding the breath"
+ },
+ {
+  "id": "skipping",
+  "name": "Rope skipping",
+  "muscle": "Cardio",
+  "equipment": "Bodyweight",
+  "level": 1,
+  "cues": [
+   "Small hops on balls of feet",
+   "Turn from the wrists",
+   "Elbows close"
+  ],
+  "mistake": "Jumping too high"
+ },
+ {
+  "id": "mountain-climber",
+  "name": "Mountain climber",
+  "muscle": "Cardio",
+  "equipment": "Bodyweight",
+  "level": 1,
+  "cues": [
+   "Hands under shoulders",
+   "Drive knees to chest",
+   "Hips level"
+  ],
+  "mistake": "Bouncing hips"
+ },
+ {
+  "id": "rowing-erg",
+  "name": "Rowing machine",
+  "muscle": "Cardio",
+  "equipment": "Machine",
+  "level": 1,
+  "cues": [
+   "Legs, body, arms",
+   "Arms, body, legs on return",
+   "Keep 24–28 strokes/min"
+  ],
+  "mistake": "Pulling with arms first"
+ }
+]

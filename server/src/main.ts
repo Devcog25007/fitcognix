@@ -1,16 +1,12 @@
 import 'reflect-metadata'
-import { Logger, ValidationPipe } from '@nestjs/common'
-import { NestFactory } from '@nestjs/core'
-import type { NestExpressApplication } from '@nestjs/platform-express'
-import { AppModule } from './app.module'
+import { Logger } from '@nestjs/common'
+import { createApp, mountDocs } from './app.factory'
 
 async function bootstrap() {
-  const app = await NestFactory.create<NestExpressApplication>(AppModule, { rawBody: true })
-  app.setGlobalPrefix('api')
-  app.enableCors({ origin: (process.env.CORS_ORIGINS ?? 'http://localhost:5173').split(','), credentials: true })
-  app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }))
+  const app = await createApp()
+  if (process.env.SWAGGER_ENABLED !== 'false') mountDocs(app)
   const port = Number(process.env.PORT ?? 3000)
   await app.listen(port)
-  Logger.log(`FitCognix API on :${port}`, 'Bootstrap')
+  Logger.log(`FitCognix API on :${port} — docs at /api/docs`, 'Bootstrap')
 }
 bootstrap()

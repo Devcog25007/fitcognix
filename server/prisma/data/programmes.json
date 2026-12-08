@@ -1,0 +1,843 @@
+[
+ {
+  "id": "foundation-3",
+  "name": "Foundation 3",
+  "level": "beginner",
+  "goals": [
+   "general",
+   "fat_loss",
+   "transformation"
+  ],
+  "weeks": 6,
+  "perWeek": 3,
+  "blurb": "Three full-body sessions a week. Learn the big patterns, build the habit.",
+  "days": [
+   {
+    "name": "Day A",
+    "focus": "Full body",
+    "items": [
+     {
+      "ex": "goblet-squat",
+      "sets": 3,
+      "reps": "10",
+      "rest": 90
+     },
+     {
+      "ex": "push-up",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": 90
+     },
+     {
+      "ex": "lat-pulldown",
+      "sets": 3,
+      "reps": "10",
+      "rest": 90
+     },
+     {
+      "ex": "rdl",
+      "sets": 3,
+      "reps": "10",
+      "rest": 90
+     },
+     {
+      "ex": "plank",
+      "sets": 3,
+      "reps": "30 s",
+      "rest": 60
+     }
+    ]
+   },
+   {
+    "name": "Day B",
+    "focus": "Full body",
+    "items": [
+     {
+      "ex": "leg-press",
+      "sets": 3,
+      "reps": "12",
+      "rest": 90
+     },
+     {
+      "ex": "db-shoulder-press",
+      "sets": 3,
+      "reps": "10",
+      "rest": 90
+     },
+     {
+      "ex": "seated-row",
+      "sets": 3,
+      "reps": "12",
+      "rest": 90
+     },
+     {
+      "ex": "walking-lunge",
+      "sets": 2,
+      "reps": "10/leg",
+      "rest": 90
+     },
+     {
+      "ex": "dead-bug",
+      "sets": 3,
+      "reps": "8/side",
+      "rest": 60
+     }
+    ]
+   },
+   {
+    "name": "Day C",
+    "focus": "Conditioning",
+    "items": [
+     {
+      "ex": "surya-namaskar",
+      "sets": 3,
+      "reps": "4 rounds",
+      "rest": 60
+     },
+     {
+      "ex": "kb-swing",
+      "sets": 4,
+      "reps": "15",
+      "rest": 90
+     },
+     {
+      "ex": "mountain-climber",
+      "sets": 4,
+      "reps": "30 s",
+      "rest": 45
+     },
+     {
+      "ex": "farmer-carry",
+      "sets": 3,
+      "reps": "30 m",
+      "rest": 90
+     },
+     {
+      "ex": "side-plank",
+      "sets": 2,
+      "reps": "25 s/side",
+      "rest": 45
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "shred-4",
+  "name": "Shred 4",
+  "level": "intermediate",
+  "goals": [
+   "fat_loss",
+   "transformation"
+  ],
+  "weeks": 8,
+  "perWeek": 4,
+  "blurb": "Upper/lower split with metabolic finishers. Keep protein high, steps higher.",
+  "days": [
+   {
+    "name": "Upper",
+    "focus": "Push + pull",
+    "items": [
+     {
+      "ex": "incline-db-press",
+      "sets": 4,
+      "reps": "8–10",
+      "rest": 90
+     },
+     {
+      "ex": "barbell-row",
+      "sets": 4,
+      "reps": "8–10",
+      "rest": 90
+     },
+     {
+      "ex": "db-shoulder-press",
+      "sets": 3,
+      "reps": "10",
+      "rest": 90
+     },
+     {
+      "ex": "lat-pulldown",
+      "sets": 3,
+      "reps": "12",
+      "rest": 90
+     },
+     {
+      "ex": "burpee",
+      "sets": 3,
+      "reps": "12",
+      "rest": 45
+     }
+    ]
+   },
+   {
+    "name": "Lower",
+    "focus": "Squat + hinge",
+    "items": [
+     {
+      "ex": "back-squat",
+      "sets": 4,
+      "reps": "6–8",
+      "rest": 150
+     },
+     {
+      "ex": "rdl",
+      "sets": 3,
+      "reps": "10",
+      "rest": 90
+     },
+     {
+      "ex": "bulgarian-split-squat",
+      "sets": 3,
+      "reps": "10/leg",
+      "rest": 90
+     },
+     {
+      "ex": "calf-raise",
+      "sets": 3,
+      "reps": "15",
+      "rest": 60
+     },
+     {
+      "ex": "skipping",
+      "sets": 5,
+      "reps": "60 s",
+      "rest": 30
+     }
+    ]
+   },
+   {
+    "name": "Upper B",
+    "focus": "Volume",
+    "items": [
+     {
+      "ex": "bench-press",
+      "sets": 4,
+      "reps": "8",
+      "rest": 90
+     },
+     {
+      "ex": "seated-row",
+      "sets": 4,
+      "reps": "12",
+      "rest": 90
+     },
+     {
+      "ex": "lateral-raise",
+      "sets": 3,
+      "reps": "15",
+      "rest": 60
+     },
+     {
+      "ex": "triceps-pushdown",
+      "sets": 3,
+      "reps": "12",
+      "rest": 60
+     },
+     {
+      "ex": "hammer-curl",
+      "sets": 3,
+      "reps": "12",
+      "rest": 60
+     }
+    ]
+   },
+   {
+    "name": "Lower B",
+    "focus": "Glutes + engine",
+    "items": [
+     {
+      "ex": "hip-thrust",
+      "sets": 4,
+      "reps": "10",
+      "rest": 90
+     },
+     {
+      "ex": "leg-press",
+      "sets": 3,
+      "reps": "15",
+      "rest": 90
+     },
+     {
+      "ex": "walking-lunge",
+      "sets": 3,
+      "reps": "12/leg",
+      "rest": 90
+     },
+     {
+      "ex": "kb-swing",
+      "sets": 4,
+      "reps": "20",
+      "rest": 60
+     },
+     {
+      "ex": "rowing-erg",
+      "sets": 1,
+      "reps": "10 min",
+      "rest": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mass-5",
+  "name": "Mass Builder 5",
+  "level": "intermediate",
+  "goals": [
+   "weight_gain",
+   "bodybuilding"
+  ],
+  "weeks": 10,
+  "perWeek": 5,
+  "blurb": "Push / pull / legs / upper / lower. Eat in a 300–400 kcal surplus.",
+  "days": [
+   {
+    "name": "Push",
+    "focus": "Chest · shoulders · triceps",
+    "items": [
+     {
+      "ex": "bench-press",
+      "sets": 4,
+      "reps": "6–8",
+      "rest": 150
+     },
+     {
+      "ex": "incline-db-press",
+      "sets": 3,
+      "reps": "10",
+      "rest": 90
+     },
+     {
+      "ex": "ohp",
+      "sets": 3,
+      "reps": "8",
+      "rest": 90
+     },
+     {
+      "ex": "lateral-raise",
+      "sets": 4,
+      "reps": "15",
+      "rest": 60
+     },
+     {
+      "ex": "skull-crusher",
+      "sets": 3,
+      "reps": "10",
+      "rest": 90
+     }
+    ]
+   },
+   {
+    "name": "Pull",
+    "focus": "Back · biceps",
+    "items": [
+     {
+      "ex": "deadlift",
+      "sets": 3,
+      "reps": "5",
+      "rest": 180
+     },
+     {
+      "ex": "pull-up",
+      "sets": 4,
+      "reps": "AMRAP",
+      "rest": 90
+     },
+     {
+      "ex": "barbell-row",
+      "sets": 3,
+      "reps": "8",
+      "rest": 90
+     },
+     {
+      "ex": "face-pull",
+      "sets": 3,
+      "reps": "15",
+      "rest": 60
+     },
+     {
+      "ex": "barbell-curl",
+      "sets": 3,
+      "reps": "10",
+      "rest": 60
+     }
+    ]
+   },
+   {
+    "name": "Legs",
+    "focus": "Quads · hams · calves",
+    "items": [
+     {
+      "ex": "back-squat",
+      "sets": 4,
+      "reps": "6–8",
+      "rest": 180
+     },
+     {
+      "ex": "rdl",
+      "sets": 3,
+      "reps": "8",
+      "rest": 90
+     },
+     {
+      "ex": "leg-press",
+      "sets": 3,
+      "reps": "12",
+      "rest": 90
+     },
+     {
+      "ex": "calf-raise",
+      "sets": 4,
+      "reps": "12",
+      "rest": 60
+     },
+     {
+      "ex": "hanging-knee-raise",
+      "sets": 3,
+      "reps": "12",
+      "rest": 60
+     }
+    ]
+   },
+   {
+    "name": "Upper",
+    "focus": "Hypertrophy",
+    "items": [
+     {
+      "ex": "incline-db-press",
+      "sets": 4,
+      "reps": "10",
+      "rest": 90
+     },
+     {
+      "ex": "db-row",
+      "sets": 4,
+      "reps": "10/arm",
+      "rest": 90
+     },
+     {
+      "ex": "cable-fly",
+      "sets": 3,
+      "reps": "12",
+      "rest": 60
+     },
+     {
+      "ex": "rear-delt-fly",
+      "sets": 3,
+      "reps": "15",
+      "rest": 60
+     },
+     {
+      "ex": "hammer-curl",
+      "sets": 3,
+      "reps": "12",
+      "rest": 60
+     }
+    ]
+   },
+   {
+    "name": "Lower",
+    "focus": "Hypertrophy",
+    "items": [
+     {
+      "ex": "hip-thrust",
+      "sets": 4,
+      "reps": "10",
+      "rest": 90
+     },
+     {
+      "ex": "bulgarian-split-squat",
+      "sets": 3,
+      "reps": "10/leg",
+      "rest": 90
+     },
+     {
+      "ex": "leg-press",
+      "sets": 3,
+      "reps": "15",
+      "rest": 90
+     },
+     {
+      "ex": "calf-raise",
+      "sets": 3,
+      "reps": "20",
+      "rest": 45
+     },
+     {
+      "ex": "plank",
+      "sets": 3,
+      "reps": "45 s",
+      "rest": 45
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "strength-531",
+  "name": "Barbell Strength",
+  "level": "advanced",
+  "goals": [
+   "strength"
+  ],
+  "weeks": 12,
+  "perWeek": 4,
+  "blurb": "Wave-loaded main lifts with targeted accessories. Track every top set.",
+  "days": [
+   {
+    "name": "Squat day",
+    "focus": "Back squat",
+    "items": [
+     {
+      "ex": "back-squat",
+      "sets": 5,
+      "reps": "5/3/1",
+      "rest": 210
+     },
+     {
+      "ex": "rdl",
+      "sets": 3,
+      "reps": "8",
+      "rest": 120
+     },
+     {
+      "ex": "walking-lunge",
+      "sets": 3,
+      "reps": "10/leg",
+      "rest": 90
+     },
+     {
+      "ex": "hanging-knee-raise",
+      "sets": 3,
+      "reps": "12",
+      "rest": 60
+     }
+    ]
+   },
+   {
+    "name": "Bench day",
+    "focus": "Bench press",
+    "items": [
+     {
+      "ex": "bench-press",
+      "sets": 5,
+      "reps": "5/3/1",
+      "rest": 210
+     },
+     {
+      "ex": "chest-dip",
+      "sets": 4,
+      "reps": "8–10",
+      "rest": 90
+     },
+     {
+      "ex": "db-row",
+      "sets": 4,
+      "reps": "10/arm",
+      "rest": 90
+     },
+     {
+      "ex": "triceps-pushdown",
+      "sets": 3,
+      "reps": "15",
+      "rest": 60
+     }
+    ]
+   },
+   {
+    "name": "Deadlift day",
+    "focus": "Deadlift",
+    "items": [
+     {
+      "ex": "deadlift",
+      "sets": 5,
+      "reps": "5/3/1",
+      "rest": 240
+     },
+     {
+      "ex": "hip-thrust",
+      "sets": 3,
+      "reps": "8",
+      "rest": 90
+     },
+     {
+      "ex": "pull-up",
+      "sets": 4,
+      "reps": "6–8",
+      "rest": 90
+     },
+     {
+      "ex": "farmer-carry",
+      "sets": 3,
+      "reps": "40 m",
+      "rest": 90
+     }
+    ]
+   },
+   {
+    "name": "Press day",
+    "focus": "Overhead press",
+    "items": [
+     {
+      "ex": "ohp",
+      "sets": 5,
+      "reps": "5/3/1",
+      "rest": 180
+     },
+     {
+      "ex": "incline-db-press",
+      "sets": 3,
+      "reps": "10",
+      "rest": 90
+     },
+     {
+      "ex": "face-pull",
+      "sets": 4,
+      "reps": "15",
+      "rest": 60
+     },
+     {
+      "ex": "barbell-curl",
+      "sets": 3,
+      "reps": "10",
+      "rest": 60
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "home-hiit",
+  "name": "Home HIIT 20",
+  "level": "beginner",
+  "goals": [
+   "fat_loss",
+   "general"
+  ],
+  "weeks": 4,
+  "perWeek": 4,
+  "blurb": "No equipment, 20 minutes. Works on a hostel floor or a terrace.",
+  "days": [
+   {
+    "name": "Circuit 1",
+    "focus": "Legs + engine",
+    "items": [
+     {
+      "ex": "bw-squat",
+      "sets": 4,
+      "reps": "40 s",
+      "rest": 20
+     },
+     {
+      "ex": "mountain-climber",
+      "sets": 4,
+      "reps": "30 s",
+      "rest": 30
+     },
+     {
+      "ex": "walking-lunge",
+      "sets": 3,
+      "reps": "12/leg",
+      "rest": 30
+     },
+     {
+      "ex": "plank",
+      "sets": 3,
+      "reps": "40 s",
+      "rest": 20
+     }
+    ]
+   },
+   {
+    "name": "Circuit 2",
+    "focus": "Upper + core",
+    "items": [
+     {
+      "ex": "push-up",
+      "sets": 4,
+      "reps": "10",
+      "rest": 30
+     },
+     {
+      "ex": "burpee",
+      "sets": 4,
+      "reps": "10",
+      "rest": 30
+     },
+     {
+      "ex": "diamond-push-up",
+      "sets": 3,
+      "reps": "8",
+      "rest": 30
+     },
+     {
+      "ex": "dead-bug",
+      "sets": 3,
+      "reps": "10/side",
+      "rest": 20
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "recomp-advanced",
+  "name": "Recomp Pro",
+  "level": "advanced",
+  "goals": [
+   "transformation",
+   "bodybuilding",
+   "fat_loss"
+  ],
+  "weeks": 12,
+  "perWeek": 5,
+  "blurb": "High-frequency training at maintenance calories. For lifters with 2+ years behind them.",
+  "days": [
+   {
+    "name": "Chest + back",
+    "focus": "Antagonist supersets",
+    "items": [
+     {
+      "ex": "bench-press",
+      "sets": 4,
+      "reps": "8",
+      "rest": 120
+     },
+     {
+      "ex": "barbell-row",
+      "sets": 4,
+      "reps": "8",
+      "rest": 120
+     },
+     {
+      "ex": "cable-fly",
+      "sets": 3,
+      "reps": "12",
+      "rest": 60
+     },
+     {
+      "ex": "pull-up",
+      "sets": 3,
+      "reps": "AMRAP",
+      "rest": 90
+     }
+    ]
+   },
+   {
+    "name": "Legs",
+    "focus": "Strength-hypertrophy",
+    "items": [
+     {
+      "ex": "back-squat",
+      "sets": 5,
+      "reps": "5",
+      "rest": 180
+     },
+     {
+      "ex": "rdl",
+      "sets": 4,
+      "reps": "8",
+      "rest": 90
+     },
+     {
+      "ex": "bulgarian-split-squat",
+      "sets": 3,
+      "reps": "10/leg",
+      "rest": 90
+     },
+     {
+      "ex": "calf-raise",
+      "sets": 4,
+      "reps": "15",
+      "rest": 45
+     }
+    ]
+   },
+   {
+    "name": "Shoulders + arms",
+    "focus": "Pump",
+    "items": [
+     {
+      "ex": "ohp",
+      "sets": 4,
+      "reps": "6",
+      "rest": 90
+     },
+     {
+      "ex": "lateral-raise",
+      "sets": 4,
+      "reps": "15",
+      "rest": 45
+     },
+     {
+      "ex": "skull-crusher",
+      "sets": 3,
+      "reps": "10",
+      "rest": 60
+     },
+     {
+      "ex": "barbell-curl",
+      "sets": 3,
+      "reps": "10",
+      "rest": 60
+     }
+    ]
+   },
+   {
+    "name": "Conditioning",
+    "focus": "Engine",
+    "items": [
+     {
+      "ex": "thruster",
+      "sets": 5,
+      "reps": "10",
+      "rest": 60
+     },
+     {
+      "ex": "kb-swing",
+      "sets": 5,
+      "reps": "20",
+      "rest": 45
+     },
+     {
+      "ex": "rowing-erg",
+      "sets": 1,
+      "reps": "15 min",
+      "rest": 0
+     }
+    ]
+   },
+   {
+    "name": "Posterior",
+    "focus": "Hinge + pull",
+    "items": [
+     {
+      "ex": "deadlift",
+      "sets": 4,
+      "reps": "4",
+      "rest": 210
+     },
+     {
+      "ex": "hip-thrust",
+      "sets": 4,
+      "reps": "10",
+      "rest": 90
+     },
+     {
+      "ex": "seated-row",
+      "sets": 3,
+      "reps": "12",
+      "rest": 90
+     },
+     {
+      "ex": "face-pull",
+      "sets": 3,
+      "reps": "15",
+      "rest": 45
+     }
+    ]
+   }
+  ]
+ }
+]

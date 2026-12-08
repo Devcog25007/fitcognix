@@ -1,9 +1,14 @@
-import { Module } from '@nestjs/common'
+import { Controller, Get, Module } from '@nestjs/common'
 import { ConfigModule } from '@nestjs/config'
 import { APP_GUARD } from '@nestjs/core'
+import { ScheduleModule } from '@nestjs/schedule'
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler'
+import { ApiTags } from '@nestjs/swagger'
 import { CommonModule } from './common/common.module'
 import { JwtAuthGuard } from './common/jwt.guard'
 import { RolesGuard } from './common/roles.guard'
+import { Public } from './common/auth.decorators'
+import { PrismaService } from './common/prisma.service'
 import { AuthModule } from './auth/auth.module'
 import { BranchesModule } from './branches/branches.module'
 import { MembersModule } from './members/members.module'
@@ -15,11 +20,44 @@ import { WorkoutsModule } from './workouts/workouts.module'
 import { NutritionModule } from './nutrition/nutrition.module'
 import { ProgressModule } from './progress/progress.module'
 import { AiModule } from './ai/ai.module'
+import { NotificationsModule } from './notifications/notifications.module'
+import { CommunityModule } from './community/community.module'
+import { ReportsModule } from './reports/reports.module'
+import { razorpayConfigured } from './payments/razorpay'
+
+@ApiTags('health')
+@Controller()
+class HealthController {
+  constructor(private readonly prisma: PrismaService) {}
+
+  /** Liveness + which optional integrations are switched on (no secrets). */
+  @Public() @Get('health')
+  async health() {
+    let db = false
+    try {
+      await this.prisma.$queryRaw`SELECT 1`
+      db = true
+    } catch {
+      db = false
+    }
+    return {
+      ok: true, db, version: process.env.npm_package_version ?? '0.5.0', time: new Date().toISOString(),
+      features: {
+        razorpay: razorpayConfigured() ? 'live' : 'test-stub', sms: process.env.SMS_PROVIDER || 'console', email: process.env.EMAIL_PROVIDER || 'console',
+        storage: process.env.STORAGE_DRIVER || 'local', notify: process.env.NOTIFY_CHANNELS || 'console', aiGatewayPublic: process.env.AI_GATEWAY_PUBLIC === 'true',
+      },
+    }
+  }
+}
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
+    ScheduleModule.forRoot(),
+    ThrottlerModule.forRoot([{ ttl: 60_000, limit: Number(process.env.RATE_LIMIT_PER_MIN ?? 120) }]),
     CommonModule,
+    NotificationsModule,
+    CommunityModule,
     AuthModule,
     BranchesModule,
     MembersModule,
@@ -31,8 +69,11 @@ import { AiModule } from './ai/ai.module'
     NutritionModule,
     ProgressModule,
     AiModule,
+    ReportsModule,
   ],
+  controllers: [HealthController],
   providers: [
+    { provide: APP_GUARD, useClass: ThrottlerGuard },
     { provide: APP_GUARD, useClass: JwtAuthGuard },
     { provide: APP_GUARD, useClass: RolesGuard },
   ],
