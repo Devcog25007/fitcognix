@@ -1,0 +1,624 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Hindi (`hi`).
+class AppLocalizationsHi extends AppLocalizations {
+  AppLocalizationsHi([String locale = 'hi']) : super(locale);
+
+  @override
+  String get navHome => 'आज';
+
+  @override
+  String get navTrain => 'ट्रेनिंग';
+
+  @override
+  String get navNutrition => 'पोषण';
+
+  @override
+  String get navProgress => 'प्रगति';
+
+  @override
+  String get navClasses => 'क्लासेस';
+
+  @override
+  String get navCoach => 'कोच';
+
+  @override
+  String get navMembership => 'मेंबरशिप';
+
+  @override
+  String get navCommunity => 'कम्युनिटी';
+
+  @override
+  String get navFormcheck => 'फॉर्म जाँच';
+
+  @override
+  String get navTrainer => 'ट्रेनर डेस्क';
+
+  @override
+  String get navAdmin => 'एडमिन';
+
+  @override
+  String get navSettings => 'सेटिंग्स';
+
+  @override
+  String get navProviders => 'AI प्रोवाइडर';
+
+  @override
+  String get navMore => 'और';
+
+  @override
+  String get navMember => 'सदस्य';
+
+  @override
+  String get navStudio => 'स्टूडियो';
+
+  @override
+  String get roleMember => 'सदस्य';
+
+  @override
+  String get roleTrainer => 'ट्रेनर';
+
+  @override
+  String get roleAdmin => 'एडमिन';
+
+  @override
+  String get dashGreetingMorning => 'सुप्रभात';
+
+  @override
+  String get dashGreetingAfternoon => 'नमस्ते';
+
+  @override
+  String get dashGreetingEvening => 'शुभ संध्या';
+
+  @override
+  String get dashTodaysWorkout => 'आज का सेशन';
+
+  @override
+  String get dashRestDay => 'रिकवरी का दिन';
+
+  @override
+  String get dashRestDayText =>
+      '8–10 हज़ार कदम चलें, कूल्हे और पीठ स्ट्रेच करें, 7+ घंटे सोएँ।';
+
+  @override
+  String get dashStart => 'सेशन शुरू करें';
+
+  @override
+  String get dashCalories => 'कैलोरी';
+
+  @override
+  String get dashProtein => 'प्रोटीन';
+
+  @override
+  String get dashWater => 'पानी';
+
+  @override
+  String get dashStreak => 'लगातार';
+
+  @override
+  String get dashDays => 'दिन';
+
+  @override
+  String get dashNextClass => 'अगली क्लास';
+
+  @override
+  String get dashNoClass => 'कोई क्लास बुक नहीं';
+
+  @override
+  String get dashBookOne => 'क्लास बुक करें';
+
+  @override
+  String get dashThisWeek => 'इस हफ़्ते';
+
+  @override
+  String get dashLeft => 'बाकी';
+
+  @override
+  String get dashGlasses => 'गिलास';
+
+  @override
+  String get dashWeight => 'वज़न';
+
+  @override
+  String get dashMembershipEnds => 'मेंबरशिप समाप्त होगी';
+
+  @override
+  String get dashCoachSays => 'कोच की सलाह';
+
+  @override
+  String get dashExercises => 'एक्सरसाइज़';
+
+  @override
+  String get dashMinutes => 'मिनट';
+
+  @override
+  String get commonSave => 'सेव करें';
+
+  @override
+  String get commonCancel => 'रद्द करें';
+
+  @override
+  String get commonAdd => 'जोड़ें';
+
+  @override
+  String get commonContinue => 'आगे बढ़ें';
+
+  @override
+  String get commonBack => 'पीछे';
+
+  @override
+  String get commonSearch => 'खोजें';
+
+  @override
+  String get commonAll => 'सभी';
+
+  @override
+  String get commonVeg => 'शाकाहारी';
+
+  @override
+  String get commonNonveg => 'मांसाहारी';
+
+  @override
+  String get commonVegan => 'वीगन';
+
+  @override
+  String get commonEgg => 'अंडा';
+
+  @override
+  String get commonBook => 'बुक करें';
+
+  @override
+  String get commonCancelBooking => 'बुकिंग रद्द करें';
+
+  @override
+  String get commonJoinWaitlist => 'वेटलिस्ट में जुड़ें';
+
+  @override
+  String get commonSeatsLeft => 'सीटें बाकी';
+
+  @override
+  String get commonFull => 'भरा हुआ';
+
+  @override
+  String get commonSend => 'भेजें';
+
+  @override
+  String get commonLanguage => 'भाषा';
+
+  @override
+  String get commonTheme => 'थीम';
+
+  @override
+  String get onbWelcome => 'प्लान के साथ ट्रेन करें।';
+
+  @override
+  String get onbTagline =>
+      'हुबली–धारवाड़ के FitCognix सदस्यों के लिए ट्रेनिंग, खाना और कोचिंग।';
+
+  @override
+  String get onbStep1 => 'आपके बारे में';
+
+  @override
+  String get onbStep2 => 'आपका लक्ष्य';
+
+  @override
+  String get onbStep3 => 'स्वास्थ्य जाँच';
+
+  @override
+  String get onbStep4 => 'भाषा';
+
+  @override
+  String get onbName => 'पूरा नाम';
+
+  @override
+  String get onbPhone => 'मोबाइल नंबर';
+
+  @override
+  String get onbAge => 'उम्र';
+
+  @override
+  String get onbGender => 'लिंग';
+
+  @override
+  String get onbMale => 'पुरुष';
+
+  @override
+  String get onbFemale => 'महिला';
+
+  @override
+  String get onbOther => 'अन्य';
+
+  @override
+  String get onbHeight => 'लंबाई (सेमी)';
+
+  @override
+  String get onbWeight => 'वज़न (किग्रा)';
+
+  @override
+  String get onbDiet => 'खान-पान';
+
+  @override
+  String get onbLevel => 'ट्रेनिंग का अनुभव';
+
+  @override
+  String get onbBeginner => 'शुरुआती';
+
+  @override
+  String get onbIntermediate => 'मध्यम';
+
+  @override
+  String get onbAdvanced => 'अनुभवी';
+
+  @override
+  String get onbGoalQ => 'आप किस लक्ष्य के लिए ट्रेन कर रहे हैं?';
+
+  @override
+  String get onbHealthQ =>
+      'ईमानदारी से जवाब दें। इससे आपका प्लान सुरक्षित रहता है।';
+
+  @override
+  String get onbYes => 'हाँ';
+
+  @override
+  String get onbNo => 'नहीं';
+
+  @override
+  String get onbDoctor =>
+      'नया व्यायाम कार्यक्रम शुरू करने से पहले कृपया डॉक्टर से सलाह लें। आप ऐप इस्तेमाल कर सकते हैं; डॉक्टर की अनुमति मिलने तक आपके ट्रेनर सेशन हल्के रखेंगे।';
+
+  @override
+  String get onbFinish => 'सेटअप पूरा करें';
+
+  @override
+  String get goalFatLoss => 'फैट कम करना';
+
+  @override
+  String get goalWeightGain => 'वज़न बढ़ाना';
+
+  @override
+  String get goalStrength => 'ताकत';
+
+  @override
+  String get goalBodybuilding => 'बॉडीबिल्डिंग';
+
+  @override
+  String get goalTransformation => 'ट्रांसफॉर्मेशन';
+
+  @override
+  String get goalGeneral => 'सामान्य फिटनेस';
+
+  @override
+  String get parqHeart => 'क्या किसी डॉक्टर ने कभी कहा है कि आपको हृदय रोग है?';
+
+  @override
+  String get parqChest =>
+      'क्या शारीरिक गतिविधि के दौरान सीने में दर्द होता है?';
+
+  @override
+  String get parqDizzy => 'क्या चक्कर से संतुलन खोते हैं या कभी बेहोश हुए हैं?';
+
+  @override
+  String get parqJoint =>
+      'क्या हड्डी या जोड़ की कोई समस्या है जो व्यायाम से बढ़ सकती है?';
+
+  @override
+  String get parqBp => 'क्या आप ब्लड प्रेशर या हृदय की दवा लेते हैं?';
+
+  @override
+  String get parqDiabetes => 'क्या आपको डायबिटीज़ है या शुगर की दवा लेते हैं?';
+
+  @override
+  String get parqPregnant =>
+      'क्या आप गर्भवती हैं या पिछले 6 महीनों में डिलीवरी हुई है?';
+
+  @override
+  String get parqOther =>
+      'क्या कोई और कारण है कि आपको बिना निगरानी व्यायाम नहीं करना चाहिए?';
+
+  @override
+  String get coachPlaceholder => 'ट्रेनिंग, खाना या रिकवरी के बारे में पूछें…';
+
+  @override
+  String get coachDisclaimer =>
+      'केवल कोचिंग मार्गदर्शन। यह चिकित्सा सलाह नहीं है।';
+
+  @override
+  String get coachListening => 'सुन रहा हूँ…';
+
+  @override
+  String get appName => 'FitCognix';
+
+  @override
+  String get loginTitle => 'मोबाइल नंबर से साइन इन करें';
+
+  @override
+  String get loginPhoneHint => '10 अंकों का मोबाइल नंबर';
+
+  @override
+  String get loginSendOtp => 'OTP भेजें';
+
+  @override
+  String loginOtpSent(String phone) {
+    return '$phone पर कोड भेजा गया';
+  }
+
+  @override
+  String get loginOtpLabel => '6 अंकों का कोड';
+
+  @override
+  String get loginVerify => 'सत्यापित करें और आगे बढ़ें';
+
+  @override
+  String get loginChangeNumber => 'नंबर बदलें';
+
+  @override
+  String get loginTryDemo => 'डेमो देखें';
+
+  @override
+  String get loginDemoNote =>
+      'डेमो सैंपल डेटा पर ऑफ़लाइन चलता है। कुछ भी आपके फ़ोन से बाहर नहीं जाता।';
+
+  @override
+  String get loginNoServer =>
+      'कोई सर्वर सेट नहीं है। API_URL के साथ बिल्ड करें या डेमो इस्तेमाल करें।';
+
+  @override
+  String get trainProgrammes => 'प्रोग्राम';
+
+  @override
+  String get trainLibrary => 'एक्सरसाइज़ लाइब्रेरी';
+
+  @override
+  String get trainHistory => 'इतिहास';
+
+  @override
+  String get trainPrs => 'पर्सनल रिकॉर्ड';
+
+  @override
+  String get trainRest => 'आराम';
+
+  @override
+  String get trainLogSet => 'सेट दर्ज करें';
+
+  @override
+  String get trainFinish => 'सेशन पूरा करें';
+
+  @override
+  String get trainSkip => 'छोड़ें';
+
+  @override
+  String get trainUseProgramme => 'यह प्रोग्राम चुनें';
+
+  @override
+  String get trainCurrent => 'मौजूदा';
+
+  @override
+  String get trainVolume => 'साप्ताहिक वॉल्यूम';
+
+  @override
+  String get trainSaved => 'सेशन सेव हुआ';
+
+  @override
+  String get nutDayLog => 'आज का लॉग';
+
+  @override
+  String get nutFoods => 'खाद्य सूची';
+
+  @override
+  String get nutPlan => '7 दिन का प्लान';
+
+  @override
+  String get nutGrocery => 'किराना सूची';
+
+  @override
+  String get nutAddFood => 'खाना जोड़ें';
+
+  @override
+  String get nutBreakfast => 'नाश्ता';
+
+  @override
+  String get nutLunch => 'दोपहर का खाना';
+
+  @override
+  String get nutSnack => 'स्नैक';
+
+  @override
+  String get nutDinner => 'रात का खाना';
+
+  @override
+  String get nutCarbs => 'कार्ब्स';
+
+  @override
+  String get nutFat => 'वसा';
+
+  @override
+  String get nutLast7 => 'पिछले 7 दिन';
+
+  @override
+  String get nutServings => 'सर्विंग';
+
+  @override
+  String get progBmi => 'BMI';
+
+  @override
+  String get progBodyFat => 'बॉडी फैट';
+
+  @override
+  String get progLean => 'लीन मास';
+
+  @override
+  String get progMeasurements => 'माप';
+
+  @override
+  String get progPhotos => 'निजी फ़ोटो';
+
+  @override
+  String get progPhotosNote => 'फ़ोटो इसी फ़ोन पर रहती हैं।';
+
+  @override
+  String get progAddEntry => 'चेक-इन जोड़ें';
+
+  @override
+  String get progAddPhoto => 'फ़ोटो जोड़ें';
+
+  @override
+  String get classesBooked => 'बुक किया';
+
+  @override
+  String get classesWaitlisted => 'वेटलिस्ट में';
+
+  @override
+  String get classesPtCredits => 'PT क्रेडिट';
+
+  @override
+  String get memCard => 'सदस्य कार्ड';
+
+  @override
+  String get memValidTill => 'मान्य तिथि';
+
+  @override
+  String get memShowQr => 'चेक-इन के लिए इसे फ्रंट डेस्क पर दिखाएँ।';
+
+  @override
+  String get memPlans => 'प्लान';
+
+  @override
+  String memPay(String amount) {
+    return '$amount चुकाएँ';
+  }
+
+  @override
+  String get memInvoices => 'इनवॉइस';
+
+  @override
+  String get memFreeze => 'सदस्यता रोकें';
+
+  @override
+  String get memGst => '18% GST सहित';
+
+  @override
+  String get memPaid => 'भुगतान मिल गया';
+
+  @override
+  String get memPayFailed => 'भुगतान नहीं हुआ';
+
+  @override
+  String get commChallenges => 'चैलेंज';
+
+  @override
+  String get commLeaderboard => 'लीडरबोर्ड';
+
+  @override
+  String get commBadges => 'बैज';
+
+  @override
+  String get commJoin => 'जुड़ें';
+
+  @override
+  String get commMarkToday => 'आज पूरा किया';
+
+  @override
+  String get coachSafety => 'सुरक्षा नोट';
+
+  @override
+  String get coachOffline =>
+      'ऑफ़लाइन जवाब — पूरे कोच के लिए FitCognix सर्वर से जुड़ें।';
+
+  @override
+  String get coachSpeak => 'जवाब बोलकर सुनाएँ';
+
+  @override
+  String get coachThinking => 'सोच रहा है…';
+
+  @override
+  String get formSquat => 'स्क्वाट';
+
+  @override
+  String get formPushup => 'पुश-अप';
+
+  @override
+  String get formReps => 'रेप्स';
+
+  @override
+  String get formStart => 'कैमरा शुरू करें';
+
+  @override
+  String get formStop => 'रोकें';
+
+  @override
+  String get formPrivacy => 'आपके फ़ोन पर चलता है। वीडियो कहीं नहीं जाता।';
+
+  @override
+  String get trainerMembers => 'मेरे सदस्य';
+
+  @override
+  String get trainerReviews => 'समीक्षा के लिए प्लान';
+
+  @override
+  String get trainerApprove => 'स्वीकृत करें';
+
+  @override
+  String get trainerSendBack => 'वापस भेजें';
+
+  @override
+  String get trainerScan => 'चेक-इन स्कैन करें';
+
+  @override
+  String get trainerSessions => 'सेशन लॉग';
+
+  @override
+  String get setDataSource => 'डेटा स्रोत';
+
+  @override
+  String get setDemo => 'डेमो (ऑफ़लाइन)';
+
+  @override
+  String get setLive => 'FitCognix सर्वर';
+
+  @override
+  String get setThemeSystem => 'सिस्टम';
+
+  @override
+  String get setThemeLight => 'लाइट';
+
+  @override
+  String get setThemeDark => 'डार्क';
+
+  @override
+  String get setRole => 'इस रूप में देखें';
+
+  @override
+  String get setReset => 'डेमो डेटा रीसेट करें';
+
+  @override
+  String get setHealth => 'Google Fit / Apple Health से स्टेप्स सिंक करें';
+
+  @override
+  String get setSignOut => 'साइन आउट';
+
+  @override
+  String get commonDone => 'हो गया';
+
+  @override
+  String get commonClose => 'बंद करें';
+
+  @override
+  String get commonDelete => 'हटाएँ';
+
+  @override
+  String get commonRetry => 'फिर से कोशिश करें';
+
+  @override
+  String get commonToday => 'आज';
+
+  @override
+  String get commonSteps => 'कदम';
+
+  @override
+  String get commonOfflineQueued => 'सेव हुआ। ऑनलाइन होने पर सिंक होगा।';
+}
